@@ -27,12 +27,13 @@ def _rect_shape(
     fill_hex: str | None = None,
     line_hex: str | None = None,
     line_w: int = 12700,
+    fill_alpha: int | None = None,
 ) -> str:
-    fill_xml = (
-        f'<a:solidFill><a:srgbClr val="{_hex(fill_hex)}"/></a:solidFill>'
-        if fill_hex
-        else "<a:noFill/>"
-    )
+    if fill_hex:
+        alpha_xml = f'<a:alpha val="{fill_alpha}"/>' if fill_alpha is not None else ""
+        fill_xml = f'<a:solidFill><a:srgbClr val="{_hex(fill_hex)}">{alpha_xml}</a:srgbClr></a:solidFill>'
+    else:
+        fill_xml = "<a:noFill/>"
     line_xml = (
         f'<a:ln w="{line_w}"><a:solidFill><a:srgbClr val="{_hex(line_hex)}"/></a:solidFill></a:ln>'
         if line_hex
@@ -47,6 +48,43 @@ def _rect_shape(
     {line_xml}
   </p:spPr>
 </p:sp>"""
+
+
+def _pic_shape(
+    sp_id: int,
+    name: str,
+    rel_id: str,
+    x: int,
+    y: int,
+    cx: int,
+    cy: int,
+    crop_l: int = 0,
+    crop_t: int = 0,
+    crop_r: int = 0,
+    crop_b: int = 0,
+) -> str:
+    """DrawingML picture element with optional percentage crop (1000 = 1%)."""
+    src_rect = (
+        f'<a:srcRect l="{crop_l}" t="{crop_t}" r="{crop_r}" b="{crop_b}"/>'
+        if any((crop_l, crop_t, crop_r, crop_b))
+        else "<a:srcRect/>"
+    )
+    return f"""<p:pic>
+  <p:nvPicPr>
+    <p:cNvPr id="{sp_id}" name="{escape(name)}"/>
+    <p:cNvPicPr><a:picLocks noChangeAspect="0"/></p:cNvPicPr>
+    <p:nvPr/>
+  </p:nvPicPr>
+  <p:blipFill>
+    <a:blip r:embed="{rel_id}"/>
+    {src_rect}
+    <a:stretch><a:fillRect/></a:stretch>
+  </p:blipFill>
+  <p:spPr>
+    <a:xfrm><a:off x="{x}" y="{y}"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>
+    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+  </p:spPr>
+</p:pic>"""
 
 
 def _text_box(
@@ -244,11 +282,19 @@ def build_couture_pptx(spec: dict, palette_id: str, output_path: str | Path) -> 
     return write_pptx(slides_xml, pal, out)
 
 
-def write_pptx(slides_xml: list[str], pal: AtelierPalette, out: Path) -> Path:
-    """Package pre-rendered slide XML strings into a complete .pptx archive."""
+def write_pptx(
+    slides_xml: list[str],
+    pal: AtelierPalette,
+    out: Path,
+    media_files: dict[str, Path] | None = None,
+    slide_img_rels: list[list[tuple[str, str]]] | None = None,
+) -> Path:
+    """Package pre-rendered slide XML strings (plus optional embedded images) into a .pptx archive."""
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     n_slides = len(slides_xml)
+    media = media_files or {}
+    img_rels = slide_img_rels or [[] for _ in range(n_slides)]
 
     slide_overrides = "\n".join(
         f'  <Override PartName="/ppt/slides/slide{i}.xml" '
@@ -259,6 +305,8 @@ def write_pptx(slides_xml: list[str], pal: AtelierPalette, out: Path) -> Path:
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
+  <Default Extension="jpg" ContentType="image/jpeg"/>
+  <Default Extension="png" ContentType="image/png"/>
   <Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
   <Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>
   <Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
@@ -378,8 +426,23 @@ def write_pptx(slides_xml: list[str], pal: AtelierPalette, out: Path) -> Path:
         zf.writestr("ppt/slideLayouts/slideLayout1.xml", slide_layout)
         zf.writestr("ppt/slideLayouts/_rels/slideLayout1.xml.rels", layout_rels)
         zf.writestr("ppt/theme/theme1.xml", theme_xml)
+        for media_name, src_path in media.items():
+            zf.writestr(f"ppt/media/{media_name}", Path(src_path).read_bytes())
         for i, s_xml in enumerate(slides_xml, start=1):
             zf.writestr(f"ppt/slides/slide{i}.xml", s_xml)
-            zf.writestr(f"ppt/slides/_rels/slide{i}.xml.rels", slide_rels)
+            rels_lines = [
+                '  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>'
+            ]
+            for rid, media_name in img_rels[i - 1]:
+                rels_lines.append(
+                    f'  <Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/{media_name}"/>'
+                )
+            s_rels = (
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+                '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\n'
+                + "\n".join(rels_lines)
+                + "\n</Relationships>"
+            )
+            zf.writestr(f"ppt/slides/_rels/slide{i}.xml.rels", s_rels)
 
     return out
