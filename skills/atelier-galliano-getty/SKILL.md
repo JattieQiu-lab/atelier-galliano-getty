@@ -25,6 +25,16 @@ Use this skill whenever the user asks for an artistic, luxury, museum-grade, or 
 - **Treat every output like an exhibition catalogue or couture lookbook**: open with a monumental cover plate, sequence content into curated *Acts / Galleries* (`01 — PROLOGUE`, `02 — SILHOUETTE`, etc.), elevate key insights into museum pull-quotes, and close with an editorial colophon.
 - **Support instant palette switching** across `galliano-couture`, `getty-travertine`, and `beverly-regency`.
 
+## Reusable 12-slide PPT template
+
+For a blank, fill-in-yourself deck (cover, contents, dividers, key message, pillars, quotes, figures, timeline, thank-you) run:
+
+```bash
+PYTHONPATH=src python -m atelier_studio.template_builder --palette all --out templates
+```
+
+Pre-built files live in `templates/template_<palette>.pptx`. Pass `--spec my.json` to override placeholder text (keys as in `DEFAULT_TEMPLATE_SPEC`).
+
 ## Running the Generator CLI
 
 Generate a complete synchronized artifact suite (native `.pptx`, interactive URL `index.html`, native `.docx`, print-ready `dossier.html`, and `editorial.md`) from any JSON creative brief:
