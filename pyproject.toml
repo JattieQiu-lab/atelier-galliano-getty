@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atelier-galliano-getty"
+version = "1.0.0"
+description = "Maison Galliano x Getty Atelier: Haute Couture & Museum-Grade Creative Skill/Plugin for PPTX, URL Microsites, DOCX & Editorial Documents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["design-system", "haute-couture", "pptx", "editorial", "getty", "beverly-hills", "antigravity-plugin", "skill"]
+
+[project.scripts]
+atelier-gen = "atelier_studio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
