@@ -69,5 +69,20 @@ class TestAtelierPluginAndGenerators(unittest.TestCase):
             self.assertIn("# L'Architecture du Rêve", arts["markdown"].read_text(encoding="utf-8"))
 
 
+class TestTemplate(unittest.TestCase):
+    def test_template_has_12_valid_slides_for_each_palette(self) -> None:
+        from atelier_studio.template_builder import build_template_pptx
+
+        with tempfile.TemporaryDirectory() as tmp:
+            for pid in PALETTES:
+                p = build_template_pptx(pid, Path(tmp) / f"{pid}.pptx")
+                with zipfile.ZipFile(p) as zf:
+                    slides = [n for n in zf.namelist() if n.startswith("ppt/slides/slide")]
+                    self.assertEqual(len(slides), 12)
+                    for n in zf.namelist():
+                        if n.endswith((".xml", ".rels")):
+                            ET.fromstring(zf.read(n))
+
+
 if __name__ == "__main__":
     unittest.main()
