@@ -28,6 +28,16 @@
 
 ---
 
+## Reusable PPT Template (12 slides × 3 aesthetic houses)
+
+Ready-to-edit templates in [`templates/`](templates): `template_galliano-couture.pptx`, `template_getty-travertine.pptx`, `template_beverly-regency.pptx`.
+Layouts: Cover · Contents · Chapter Divider ×2 · Key Message + Placard ×2 · Three Pillars · Quote ×2 · Key Figures · Timeline · Thank-You.
+Fill them with your own text in PowerPoint, or regenerate with custom content:
+
+```bash
+PYTHONPATH=src python -m atelier_studio.template_builder --palette all --out templates
+```
+
 ## Quick Start
 
 ```bash
