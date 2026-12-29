@@ -1,0 +1,18 @@
+{
+  "name": "atelier-galliano-getty",
+  "displayName": "Maison Galliano × Getty Atelier",
+  "version": "1.0.0",
+  "description": "Haute Couture & Museum-Grade creative studio plugin fusing John Galliano (Dior) romantic drama, Beverly Hills Regency glamour, and Los Angeles Getty Center travertine architecture for PPTX decks, interactive URL microsites, DOCX dossiers, and editorial documents.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "JattieQiu-lab",
+    "url": "https://github.com/JattieQiu-lab"
+  },
+  "homepage": "https://jattieqiu-lab.github.io/atelier-galliano-getty/",
+  "repository": "https://github.com/JattieQiu-lab/atelier-galliano-getty",
+  "suggestedPrompts": [
+    "Design a Galliano x Getty couture PPTX presentation deck for my brand pitch",
+    "Generate a Beverly Hills Regency luxury exhibition URL microsite from my outline",
+    "Transform my notes into a museum-grade editorial DOCX dossier and print booklet"
+  ]
+}
