@@ -1,0 +1,46 @@
+{
+  "title": "L'Architecture du Rêve",
+  "subtitle": "A Curatorial Design System Uniting John Galliano's Parisian Couture Drama, The Getty Center's Roman Travertine, and Beverly Hills Regency Light",
+  "edition": "MAISON GALLIANO × GETTY ATELIER · LOS ANGELES & PARIS · EDITION I",
+  "curator": "Maison Galliano × Getty Atelier",
+  "date": "2026",
+  "manifesto": "True elegance lives at the exact frontier where theatrical romance meets sunlit limestone — bold enough to arrest the room, disciplined enough to endure a century.",
+  "chapters": [
+    {
+      "plate": "PLATE I",
+      "eyebrow": "GALLIANO HAUTE COUTURE",
+      "heading": "Obsidian Velvet & Gilded Chiaroscuro",
+      "summary": "Drawing from John Galliano's unforgettable Christian Dior haute couture ateliers, every presentation and digital plate embraces sculptural contrast: midnight velvet grounds cut by burnished baroque gold hairlines and crimson silk accents.",
+      "highlights": [
+        "High-contrast editorial serif headlines set in dramatic italic proportion",
+        "Asymmetric runway-sequence pacing across PPTX decks and live web exhibitions",
+        "Ceremonial crimson & gilded gold cues reserved strictly for focal narrative moments"
+      ],
+      "quote": "Drama is never noise when every fold of silk has an architectural spine."
+    },
+    {
+      "plate": "PLATE II",
+      "eyebrow": "THE GETTY CENTER · LOS ANGELES",
+      "heading": "Roman Travertine & Pacific Daylight",
+      "summary": "Anchored by Richard Meier's iconic hilltop museum above Los Angeles, our document and slide layouts honor unhurried stone geometry, museum-placard clarity, and luminous negative space that lets ideas breathe like sculpture.",
+      "highlights": [
+        "Sun-washed travertine (#F4EFE6) and museum bronze (#9A7B4F) editorial canvases",
+        "Disciplined 16:9 architectural margins with ≥ 35% intentional negative space",
+        "Curatorial placard cards transforming dry outlines into gallery-grade narratives"
+      ],
+      "quote": "Space is not emptiness; it is the limestone frame that turns a thought into an artifact."
+    },
+    {
+      "plate": "PLATE III",
+      "eyebrow": "BEVERLY HILLS HOLLYWOOD REGENCY",
+      "heading": "Palm Emerald, Blush Plaster & Brass",
+      "summary": "Infused with the sunlit warmth of Beverly Hills villas, botanical emerald contrasts effortlessly against warm blush stucco and champagne brass — ideal for luxury brand decks, fashion lookbooks, creative portfolios, and executive storytelling.",
+      "highlights": [
+        "Instant one-click palette switching across Galliano, Getty, and Beverly Hills moods",
+        "Synchronized multi-format engine: native PPTX, live URL microsite, DOCX, Print-PDF & Markdown",
+        "Packaged as a reusable Antigravity Skill & Plugin for effortless future art direction"
+      ],
+      "quote": "Glamour is simply California sunlight filtered through timeless proportion."
+    }
+  ]
+}
