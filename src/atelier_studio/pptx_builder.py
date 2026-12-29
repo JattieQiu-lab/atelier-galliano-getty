@@ -241,7 +241,13 @@ def build_couture_pptx(spec: dict, palette_id: str, output_path: str | Path) -> 
     for i, ch in enumerate(spec.get("chapters", []), start=1):
         slides_xml.append(_chapter_slide(ch, i, pal))
     slides_xml.append(_colophon_slide(spec, pal))
+    return write_pptx(slides_xml, pal, out)
 
+
+def write_pptx(slides_xml: list[str], pal: AtelierPalette, out: Path) -> Path:
+    """Package pre-rendered slide XML strings into a complete .pptx archive."""
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
     n_slides = len(slides_xml)
 
     slide_overrides = "\n".join(
