@@ -1,0 +1,24 @@
+name: Atelier CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-atelier-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit & OOXML integrity tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+      - name: Generate full multi-format demo suite
+        env:
+          PYTHONPATH: src
+        run: python -m atelier_studio.cli --spec examples/maison_exhibition.json --palette galliano-couture --out outputs
